@@ -22,7 +22,7 @@ export const App: React.FC = () => {
     <SettingsProvider>
       <LanguageProvider>
         <AuthProvider>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
             <Routes>
               {/* Public Showroom Website */}
               <Route element={<PublicLayout />}>
