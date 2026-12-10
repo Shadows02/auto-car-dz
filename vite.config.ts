@@ -1,3 +1,4 @@
+
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
@@ -6,9 +7,12 @@ import { localDevApiPlugin } from './vite-local-api';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   base: '/auto-car-dz/',
-  plugins: [react(), localDevApiPlugin()],
+  plugins: [
+    react(),
+    ...(command === 'serve' ? [localDevApiPlugin()] : []),
+  ],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -18,4 +22,4 @@ export default defineConfig({
     port: 5173,
     host: true,
   },
-});
+}));
