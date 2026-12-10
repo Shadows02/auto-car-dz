@@ -31,7 +31,8 @@ import {
   extractVehicleIdFromSlug,
   formatMileage,
   formatPriceDZD,
-  getSortedImages,
+    getSortedImages,
+  resolveAssetUrl,
 } from '@/utils/format';
 import { AvailabilityBadge } from '@/components/StatusBadge';
 import { VehicleCard } from '@/components/VehicleCard';
@@ -77,7 +78,8 @@ export const VehicleDetailPage: React.FC = () => {
 
   const images = vehicle ? getSortedImages(vehicle) : [];
   const activeImageUrl =
-    images[activeIndex]?.image_url || '/assets/images/hero-showroom.jpg';
+    images[activeIndex]?.image_url ||
+    resolveAssetUrl('/assets/images/hero-showroom.jpg');
 
   useDocumentMeta({
     title: vehicle

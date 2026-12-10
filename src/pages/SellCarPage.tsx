@@ -3,7 +3,7 @@ import { CheckCircle2, MessageCircle } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
-import { buildWhatsAppUrl } from '@/utils/format';
+import { buildWhatsAppUrl, resolveAssetUrl } from '@/utils/format';
 
 export const SellCarPage: React.FC = () => {
   const { lang, t } = useLanguage();
@@ -80,7 +80,7 @@ export const SellCarPage: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="aspect-[16/10] overflow-hidden border border-neutral-800">
               <img
-                src="/assets/images/demo-interior.jpg"
+                src={resolveAssetUrl('/assets/images/demo-interior.jpg')}
                 alt={t.sell.title}
                 className="w-full h-full object-cover"
               />

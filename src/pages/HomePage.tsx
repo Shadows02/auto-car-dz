@@ -23,7 +23,7 @@ import { useSettings } from '@/contexts/SettingsContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { getFeaturedVehicles } from '@/services/vehicleService';
 import type { Vehicle } from '@/types';
-import { buildWhatsAppUrl } from '@/utils/format';
+import { buildWhatsAppUrl, resolveAssetUrl } from '@/utils/format';
 import { VehicleCard } from '@/components/VehicleCard';
 
 export const HomePage: React.FC = () => {
@@ -79,7 +79,7 @@ export const HomePage: React.FC = () => {
           className="absolute inset-0"
         >
           <img
-            src="/assets/images/hero-showroom.jpg"
+            src={resolveAssetUrl('/assets/images/hero-showroom.jpg')}
             alt={settings.showroom_name}
             className="w-full h-full object-cover object-center"
           />
@@ -197,7 +197,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-6">
               <div className="relative aspect-[16/11] bg-[#F5F5F5] overflow-hidden">
                 <img
-                  src="/assets/images/showroom-about.jpg"
+                  src={resolveAssetUrl('/assets/images/showroom-about.jpg')}
                   alt={settings.showroom_name}
                   loading="lazy"
                   className="w-full h-full object-cover"

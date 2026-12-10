@@ -5,7 +5,7 @@ import { useSettings } from '@/contexts/SettingsContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { getPublishedVehicles } from '@/services/vehicleService';
 import type { Vehicle } from '@/types';
-import { buildWhatsAppUrl, formatPriceDZD } from '@/utils/format';
+import { buildWhatsAppUrl, formatPriceDZD, resolveAssetUrl } from '@/utils/format';
 
 export const ExchangePage: React.FC = () => {
   const { lang, t } = useLanguage();
@@ -73,7 +73,7 @@ export const ExchangePage: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="aspect-[16/10] overflow-hidden border border-neutral-800">
               <img
-                src="/assets/images/showroom-about.jpg"
+                src={resolveAssetUrl('/assets/images/showroom-about.jpg')}
                 alt={t.exchange.title}
                 className="w-full h-full object-cover"
               />
