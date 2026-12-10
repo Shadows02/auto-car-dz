@@ -1,0 +1,16 @@
+﻿node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local development data
+.local-dev-data/
+
+# TypeScript build cache
+*.tsbuildinfo
